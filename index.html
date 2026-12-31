@@ -921,13 +921,13 @@
     home.addEventListener("click", () => go(""));
     bc.appendChild(home);
     const segs = S.cwd ? S.cwd.split("/").filter(Boolean) : [];
-    let acc = "";
     segs.forEach((s, i) => {
-      acc += s + "/";
+      // 每个面包屑必须捕获自己的路径，不能共享循环变量（否则全部指向当前目录）
+      const targetPath = segs.slice(0, i + 1).join("/") + "/";
       bc.appendChild(el("span", "sep", "/"));
       const c = el("span", "crumb" + (i === segs.length - 1 ? " current" : ""), escapeHtml(s));
       c.title = s;
-      if (i < segs.length - 1) c.addEventListener("click", () => go(acc));
+      if (i < segs.length - 1) c.addEventListener("click", () => go(targetPath));
       bc.appendChild(c);
     });
   }
