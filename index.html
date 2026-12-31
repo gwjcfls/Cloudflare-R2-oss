@@ -657,7 +657,7 @@
     cwd: "",
     loading: false,
     search: "",
-    order: "name", // name | size-asc | size-desc
+    order: "name", // name | size-asc | size-desc | time-asc | time-desc
     clipboard: null,
     uploading: false,
     queue: [],
@@ -900,6 +900,8 @@
     fo.sort((a, b) => a.localeCompare(b, "zh-CN"));
     if (S.order === "size-asc") fs.sort((a, b) => a.size - b.size);
     else if (S.order === "size-desc") fs.sort((a, b) => b.size - a.size);
+    else if (S.order === "time-asc") fs.sort((a, b) => new Date(a.uploaded) - new Date(b.uploaded));
+    else if (S.order === "time-desc") fs.sort((a, b) => new Date(b.uploaded) - new Date(a.uploaded));
     else fs.sort((a, b) => fileName(a.key).localeCompare(fileName(b.key), "zh-CN"));
     return { fo, fs };
   }
@@ -1306,6 +1308,8 @@
       { text: "名称 A → Z", order: "name" },
       { text: "大小 小 → 大", order: "size-asc" },
       { text: "大小 大 → 小", order: "size-desc" },
+      { text: "时间 新 → 旧", order: "time-desc" },
+      { text: "时间 旧 → 新", order: "time-asc" },
     ];
     menu.innerHTML = "";
     items.forEach((it) => {
